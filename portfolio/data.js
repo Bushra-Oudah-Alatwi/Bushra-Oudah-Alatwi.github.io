@@ -540,8 +540,7 @@ window.PORTFOLIO = {
           about: "أتابع الطالبات في كل حصة إلكترونيًا: أسجّل الحضور والغياب، وأقيّم المشاركة والسلوك وحل الواجب وإحضار الكتاب وإنجاز المشاريع، فيتجمّع لكل طالبة رصيد نقاط يوضّح مستواها.",
           uses: ["رصد الحضور: حاضر، غائب، مستأذن، متأخر.", "تقييمات إيجابية: إجابة صحيحة، مؤدبة، مميزة، إنجاز مشروع.", "تقييمات للمتابعة: لم تحل الواجب، نسيان الكتاب.", "ملاحظة خاصة لكل طالبة عند الحاجة."],
           caps: ["الحضور – ١٤٤٨/٦/٢١هـ","الحضور – ١٤٤٨/٦/٢١هـ","المتابعة والتقييم – ١٤٤٨/٦/١هـ","المتابعة والتقييم – ١٤٤٨/٦/١هـ","المتابعة والتقييم – ١٤٤٨/٦/١هـ"],
-          note: "أُخفيت أسماء الطالبات حفاظًا على الخصوصية.",
-          photos: ["assessment/follow-up/att1.jpg","assessment/follow-up/att2.jpg","assessment/follow-up/fol1.jpg","assessment/follow-up/fol2.jpg","assessment/follow-up/fol3.jpg"] }
+          photos: ["assessment/follow-up/att1.jpg?v=2","assessment/follow-up/att2.jpg?v=2","assessment/follow-up/fol1.jpg?v=2","assessment/follow-up/fol2.jpg?v=2","assessment/follow-up/fol3.jpg?v=2"] }
       ],
       captions: {}, links: []
     },
