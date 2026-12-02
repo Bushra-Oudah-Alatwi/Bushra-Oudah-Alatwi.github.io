@@ -1,4 +1,4 @@
-const CACHE_NAME = "olama-alghad-v1";
+const CACHE_NAME = "olama-alghad-v2";
 const FILES_TO_CACHE = [
   "index.html",
   "about.html",
@@ -32,9 +32,15 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
+  // نجيب الجديد من النت أولاً، وإذا ما فيه نت نعرض المحفوظ
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      return cached || fetch(event.request).catch(() => caches.match("index.html"));
-    })
+    fetch(event.request)
+      .then((res) => {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then((c) => c.put(event.request, copy)).catch(()=>{});
+        return res;
+      })
+      .catch(() => caches.match(event.request).then((r) => r || caches.match("index.html")))
   );
 });
