@@ -93,6 +93,13 @@ window.PORTFOLIO = {
           about: "دورة في التخطيط للتطوير المهني ورسم المسار الوظيفي، أفادتني في وضع خطة نمو مهني واضحة لنفسي وتحديد أولويات تطوير مهاراتي التدريسية والتقنية.",
           folder: "growth/career-dev", photos: ["photo1.jpg"] }
       ],
+      extraTitle: "التقييم الذاتي",
+      extra: [
+        { name: "استمارة التقييم الذاتي للمعلمة", kind: "متابعة السلوك الوظيفي – الفصل الدراسي الأول ١٤٤٨هـ", where: "تقييم ذاتي، ويُعتمد من مديرة المدرسة",
+          about: "قيّمت أدائي ذاتيًا في بنود: إعداد وتنفيذ خطة التعلم، وتوظيف التقنيات، وتهيئة البيئة التعليمية، وتحليل النتائج، وتنوع التقويم، والإدارة الصفية.",
+          photos: ["growth/self-eval/p-1.jpg","growth/self-eval/p-2.jpg","growth/self-eval/p-3.jpg"],
+          file: "growth/self-eval/self-eval.pdf", fileLabel: "فتح الاستمارة (PDF)" }
+      ],
       captions: {}, links: [
         { label: "تبادل الزيارات", url: "../visits/" },
         { label: "المجتمعات المهنية", url: "../communities/" }
