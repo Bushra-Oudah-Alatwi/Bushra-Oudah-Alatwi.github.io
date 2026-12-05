@@ -104,8 +104,8 @@ window.PORTFOLIO = {
           photos: ["growth/volunteer/photo1.jpg"] },
         { name: "استمارة التقييم الذاتي للمعلمة", kind: "متابعة السلوك الوظيفي – الفصل الدراسي الأول ١٤٤٨هـ", where: "تقييم ذاتي، ويُعتمد من مديرة المدرسة",
           about: "قيّمت أدائي ذاتيًا في بنود: إعداد وتنفيذ خطة التعلم، وتوظيف التقنيات، وتهيئة البيئة التعليمية، وتحليل النتائج، وتنوع التقويم، والإدارة الصفية.",
-          photos: ["growth/self-eval/p-1.jpg?v=2","growth/self-eval/p-2.jpg?v=2","growth/self-eval/p-3.jpg?v=2"],
-          file: "growth/self-eval/self-eval.pdf?v=2", fileLabel: "فتح الاستمارة (PDF)" }
+          photos: ["growth/self-eval/p-1.jpg?v=3","growth/self-eval/p-2.jpg?v=3","growth/self-eval/p-3.jpg?v=3"],
+          file: "growth/self-eval/self-eval.pdf?v=3", fileLabel: "فتح الاستمارة (PDF)" }
       ],
       captions: {}, links: [
         { label: "تبادل الزيارات", url: "../visits/" },
