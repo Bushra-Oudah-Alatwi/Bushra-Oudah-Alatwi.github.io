@@ -578,8 +578,8 @@ window.PORTFOLIO = {
           about: "رصدت الطالبات دون الدرجة الكاملة في استمارة المعالجة، ونفّذت لهن التحسين بمشاريع الوحدة واختبارات قصيرة.",
           uses: ["٧ طالبات من ثاني متوسط، و١٠ من ثالث متوسط.", "نواحي الضعف: المشاركة والمهمات الأدائية.", "المعالجة: مشروع الوحدة + اختبار قصير على كلاسيرا.", "النتيجة: جميعهن ٤٠ من ٤٠ بعد المعالجة، وأُعيد الاختبار للغائبات."],
           note: "استمارات خطة معالجة الضعيفات (٣ استمارات).",
-          file: "remedial/period1/remedial-plan.pdf", fileLabel: "فتح استمارات المعالجة (PDF)",
-          photos: ["remedial/period1/form1.jpg?v=2","remedial/period1/form2.jpg?v=2","remedial/period1/form3.jpg?v=2"] }
+          file: "remedial/period1/remedial-plan.pdf?v=2", fileLabel: "فتح استمارات المعالجة (PDF)",
+          photos: ["remedial/period1/form1.jpg?v=3","remedial/period1/form2.jpg?v=3","remedial/period1/form3.jpg?v=3"] }
       ],
       captions: {}, links: []
     },
