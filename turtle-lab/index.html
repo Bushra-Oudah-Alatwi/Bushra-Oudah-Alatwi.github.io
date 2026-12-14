@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبر السلحفاة</title>
+<meta name="claude:search" content="مختبر تفاعلي لدرس الرسم باستخدام البرمجة في بايثون: تكتب الطالبة أوامر السلحفاة مثل forward و left و circle ثم تضغط تشغيل فترى السلحفاة ترسم على اللوحة خطوة بخطوة. فيه أمثلة جاهزة وتحديات، ويشبه محرر Python turtle مبسطًا.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3D5A99">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مختبر السلحفاة">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:'Tajawal';font-weight:400;font-display:swap;src:url(fonts/tajawal-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Tajawal';font-weight:400;font-display:swap;src:url(fonts/tajawal-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Tajawal';font-weight:500;font-display:swap;src:url(fonts/tajawal-arabic-500-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Tajawal';font-weight:500;font-display:swap;src:url(fonts/tajawal-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Tajawal';font-weight:700;font-display:swap;src:url(fonts/tajawal-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Tajawal';font-weight:700;font-display:swap;src:url(fonts/tajawal-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Baloo Bhaijaan 2';font-weight:600;font-display:swap;src:url(fonts/baloo-bhaijaan-2-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Baloo Bhaijaan 2';font-weight:600;font-display:swap;src:url(fonts/baloo-bhaijaan-2-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Baloo Bhaijaan 2';font-weight:800;font-display:swap;src:url(fonts/baloo-bhaijaan-2-arabic-800-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Baloo Bhaijaan 2';font-weight:800;font-display:swap;src:url(fonts/baloo-bhaijaan-2-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Roboto Mono';font-weight:400;font-display:swap;src:url(fonts/roboto-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Roboto Mono';font-weight:600;font-display:swap;src:url(fonts/roboto-mono-latin-600-normal.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:light-dark(#EAF4FF,#101826);--card:light-dark(#FBFBF8,#182235);--ink:light-dark(#1E2A5A,#E8EEFA);--soft:light-dark(#4A5568,#B5C2D8);--line:light-dark(#CFDDF0,#2A3854);--acc:#FFC93C;--mint:#7ED9C3;--pink:#FF9F8F;--code:light-dark(#FBFBF8,#0E1522)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Tajawal,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo Bhaijaan 2',Tajawal,sans-serif;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:8px 18px;color:#1E2A5A}
+button:focus-visible,textarea:focus-visible{outline:3px solid #3D5A99;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#3D5A99;color:#FBFBF8;padding:18px 20px}
+header div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;justify-content:space-between}
+header h1{font-size:clamp(30px,5vw,46px)}
+header p{margin:0;color:#DCE6F7}
+main{max-width:1240px;margin:auto;padding:18px 16px 40px;display:grid;gap:18px;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+@media(max-width:680px){main{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px}
+.stage{display:flex;flex-direction:column;gap:10px}
+canvas{width:100%;max-width:min(100%,calc(100vh - 230px));margin-inline:auto;aspect-ratio:1;background:#FBFBF8;border-radius:14px;border:2px solid var(--line);display:block}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.run{background:var(--acc);font-weight:700}
+.clr{background:var(--line);color:var(--ink)}
+label{display:flex;align-items:center;gap:8px;color:var(--soft)}
+input[type=range]{width:130px}
+#msg{min-height:30px;margin:0;font-weight:500}
+#msg.err{color:#C0362C}
+#msg.ok{color:#1E8445}
+.ed{display:flex;flex-direction:column;gap:10px}
+textarea{direction:ltr;text-align:left;width:100%;min-height:300px;resize:vertical;font:16px/1.6 'Roboto Mono',monospace;background:var(--code);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:12px 14px;tab-size:4}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:var(--mint);font-size:16px;min-height:40px;padding:6px 14px}
+.chips button.ch{background:var(--pink)}
+h2{font-size:24px}
+.small{color:var(--soft);font-size:15px;margin:0}
+</style>
+<header><div><h1>مختبر السلحفاة 🐢</h1><p>اكتبي أوامر السلحفاة، ثم اضغطي «تشغيل» وشاهديها ترسم.</p></div></header>
+<main>
+<section class="panel stage">
+<canvas id="cv" width="1000" height="1000" aria-label="لوحة رسم السلحفاة"></canvas>
+<div class="bar">
+<button class="run" id="run">▶ تشغيل</button>
+<button class="clr" id="clr">مسح اللوحة</button>
+<label>السرعة <input type="range" id="spd" min="1" max="10" value="6"></label>
+</div>
+<p id="msg" role="status"></p>
+</section>
+<section class="panel ed">
+<h2>الأوامر</h2>
+<textarea id="code" spellcheck="false" aria-label="محرر الأوامر"></textarea>
+<h2>أمثلة جاهزة</h2>
+<div class="chips" id="ex"></div>
+<h2>تحديات</h2>
+<div class="chips" id="chal"></div>
+<p class="small" id="chalText"></p>
+<p class="small" id="off"></p>
+<p class="small">الأوامر المتاحة: forward، backward، right، left، penup، pendown، goto، circle، color، pencolor، pensize، begin_fill، end_fill، shape، shapesize، write، hideturtle، reset، speed، وحلقة for مع range.</p>
+</section>
+</main>
+<script>
+{
+const START = `from turtle import*
+miniTurtle = Turtle()
+miniTurtle.shape("turtle")
+miniTurtle.color("blue")
+miniTurtle.forward(150)
+miniTurtle.left(90)
+miniTurtle.forward(150)
+miniTurtle.left(90)
+miniTurtle.forward(150)
+miniTurtle.left(90)
+miniTurtle.forward(150)`;
+const EX = [
+ ['مربع', START],
+ ['مثلث', `from turtle import*
+miniTurtle = Turtle()
+miniTurtle.color("green")
+miniTurtle.pensize(4)
+miniTurtle.forward(150)
+miniTurtle.left(120)
+miniTurtle.forward(150)
+miniTurtle.left(120)
+miniTurtle.forward(150)
+miniTurtle.left(120)`],
+ ['دائرة ملوّنة', `from turtle import*
+miniTurtle = Turtle()
+miniTurtle.color("black", "yellow")
+miniTurtle.pensize(5)
+miniTurtle.begin_fill()
+miniTurtle.circle(90)
+miniTurtle.end_fill()
+miniTurtle.hideturtle()`],
+ ['خطان بينهما فراغ', `from turtle import*
+miniTurtle = Turtle()
+miniTurtle.goto(-150, 0)
+miniTurtle.forward(100)
+miniTurtle.penup()
+miniTurtle.forward(80)
+miniTurtle.pendown()
+miniTurtle.forward(100)`],
+ ['شخص', `from turtle import*
+miniTurtle = Turtle()
+miniTurtle.pensize(4)
+miniTurtle.circle(40)
+miniTurtle.goto(0, -100)
+miniTurtle.penup()
+miniTurtle.goto(-60, -40)
+miniTurtle.pendown()
+miniTurtle.goto(60, -40)
+miniTurtle.penup()
+miniTurtle.goto(0, -100)
+miniTurtle.pendown()
+miniTurtle.goto(-45, -170)
+miniTurtle.penup()
+miniTurtle.goto(0, -100)
+miniTurtle.pendown()
+miniTurtle.goto(45, -170)
+miniTurtle.hideturtle()`],
+ ['نجمة بحلقة for', `from turtle import*
+miniTurtle = Turtle()
+miniTurtle.color("orange")
+miniTurtle.pensize(3)
+miniTurtle.penup()
+miniTurtle.goto(-120, 30)
+miniTurtle.pendown()
+for i in range(5):
+    miniTurtle.forward(240)
+    miniTurtle.right(144)`],
+];
+const CH = [
+ ['مستطيل', 'ارسمي مستطيلًا طوله 200 وعرضه 100.'],
+ ['مثلث مملوء', 'ارسمي مثلثًا متساوي الأضلاع لونه من الداخل أحمر.'],
+ ['بيت', 'ارسمي بيتًا: مربعًا وفوقه مثلث كسقف. تلميح: زاوية المثلث 120.'],
+ ['دائرتان', 'ارسمي دائرتين متجاورتين باستخدام penup و goto.'],
+ ['اسمي', 'اكتبي اسمك على اللوحة بالأمر write، ثم ارسمي تحته خطًّا.'],
+];
+const $ = id => document.getElementById(id);
+const code = $('code'), cv = $('cv'), g = cv.getContext('2d'), msg = $('msg');
+let saved = null; try { saved = localStorage.getItem('turtleLabCode'); } catch (e) {}
+code.value = saved || START;
+$('ex').innerHTML = EX.map((e, i) => `<button data-i="${i}">${e[0]}</button>`).join('');
+$('chal').innerHTML = CH.map((e, i) => `<button class="ch" data-i="${i}">${e[0]}</button>`).join('');
+$('ex').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; code.value = EX[b.dataset.i][1]; run(); });
+$('chal').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('chalText').textContent = '🎯 ' + CH[b.dataset.i][1]; code.value = 'from turtle import*\nminiTurtle = Turtle()\n'; code.focus(); });
+code.addEventListener('keydown', e => { if (e.key === 'Tab') { e.preventDefault(); const s = code.selectionStart; code.setRangeText('    ', s, code.selectionEnd, 'end'); } });
+code.addEventListener('input', () => { try { localStorage.setItem('turtleLabCode', code.value); } catch (e) {} });
+
+// ---------- tiny expression parser ----------
+function tokenize(s, ln) {
+  const t = []; let i = 0;
+  while (i < s.length) {
+    const c = s[i];
+    if (c === ' ' || c === '\t') { i++; continue; }
+    if (c === '"' || c === "'") { let j = i + 1; while (j < s.length && s[j] !== c) j++; if (j >= s.length) throw err(ln, 'علامة التنصيص غير مغلقة.'); t.push({ k: 's', v: s.slice(i + 1, j) }); i = j + 1; continue; }
+    const n = s.slice(i).match(/^\d+(\.\d+)?/); if (n) { t.push({ k: 'n', v: +n[0] }); i += n[0].length; continue; }
+    const w = s.slice(i).match(/^[A-Za-z_]\w*/); if (w) { t.push({ k: 'w', v: w[0] }); i += w[0].length; continue; }
+    if (s.startsWith('//', i) || s.startsWith('**', i)) { t.push({ k: 'o', v: s.substr(i, 2) }); i += 2; continue; }
+    if ('+-*/%(),=.'.includes(c)) { t.push({ k: 'o', v: c }); i++; continue; }
+    throw err(ln, `رمز غير معروف: ${c}`);
+  }
+  return t;
+}
+function parseArgs(src, vars, ln) {
+  const t = tokenize(src, ln); let p = 0;
+  const peek = () => t[p], eat = v => { if (t[p] && t[p].v === v) { p++; return true; } return false; };
+  function prim() {
+    const x = t[p++]; if (!x) throw err(ln, 'القيمة ناقصة داخل الأقواس.');
+    if (x.k === 'n' || x.k === 's') return x.v;
+    if (x.k === 'o' && x.v === '-') return -prim();
+    if (x.k === 'o' && x.v === '(') { const a = [expr()]; while (eat(',')) { if (peek() && peek().v === ')') break; a.push(expr()); } if (!eat(')')) throw err(ln, 'قوس غير مغلق.'); return a.length === 1 ? a[0] : a; }
+    if (x.k === 'w') { if (x.v === 'True') return true; if (x.v === 'False') return false; if (x.v in vars) return vars[x.v]; throw err(ln, `المتغير ${x.v} غير معروف.`); }
+    throw err(ln, `لم أفهم: ${x.v}`);
+  }
+  function pw() { let a = prim(); if (eat('**')) a = a ** pw(); return a; }
+  function term() { let a = pw(); for (;;) { if (eat('*')) a *= pw(); else if (eat('/')) a /= pw(); else if (eat('//')) a = Math.floor(a / pw()); else if (eat('%')) a %= pw(); else return a; } }
+  function expr() { let a = term(); for (;;) { if (eat('+')) { const b = term(); a = (typeof a === 'string' || typeof b === 'string') ? String(a) + String(b) : a + b; } else if (eat('-')) a -= term(); else return a; } }
+  const pos = [], kw = {};
+  if (!t.length) return { pos, kw };
+  for (;;) {
+    if (peek() && peek().k === 'w' && t[p + 1] && t[p + 1].v === '=') { const k = t[p].v; p += 2; kw[k] = expr(); } else pos.push(expr());
+    if (!eat(',')) break;
+  }
+  if (p < t.length) throw err(ln, 'تحققي من الفواصل والأقواس.');
+  return { pos, kw };
+}
+function err(ln, text) { const e = new Error(text); e.ln = ln; return e; }
+
+// ---------- program -> list of actions ----------
+function compile(src) {
+  const lines = src.replace(/\r/g, '').split('\n').map((raw, i) => {
+    let s = raw; const h = s.indexOf('#'); if (h >= 0 && !/["'][^"']*#/.test(s)) s = s.slice(0, h);
+    return { ln: i + 1, ind: (s.match(/^ */)[0] || '').length, s: s.trim() };
+  }).filter(l => l.s);
+  const turtles = new Set(); const out = [];
+  function block(start, ind, vars) {
+    let i = start;
+    while (i < lines.length && lines[i].ind >= ind) {
+      const L = lines[i];
+      if (L.ind > ind) throw err(L.ln, 'مسافة زائدة في بداية السطر.');
+      let m;
+      if (/^(from\s+turtle\s+import\s*\*|import\s+turtle)$/.test(L.s)) { i++; continue; }
+      if ((m = L.s.match(/^(\w+)\s*=\s*(?:turtle\.)?Turtle\(\s*\)$/))) { turtles.add(m[1]); out.push({ ln: L.ln, f: 'reset' }); i++; continue; }
+      if ((m = L.s.match(/^for\s+(\w+)\s+in\s+range\((.*)\)\s*:$/))) {
+        const a = parseArgs(m[2], vars, L.ln).pos; const [s, e, st] = a.length === 1 ? [0, a[0], 1] : [a[0], a[1], a[2] || 1];
+        const nx = lines[i + 1]; if (!nx || nx.ind <= ind) throw err(L.ln, 'بعد سطر for يجب أن تُزاح الأوامر إلى الداخل بأربع مسافات.');
+        let end = i + 1, count = 0;
+        for (let k = s; st > 0 ? k < e : k > e; k += st) { if (++count > 500) throw err(L.ln, 'عدد التكرار كبير جدًّا.'); end = block(i + 1, nx.ind, { ...vars, [m[1]]: k }); }
+        if (!count) end = skip(i + 1, nx.ind);
+        i = end; continue;
+      }
+      if (/^for\b/.test(L.s)) throw err(L.ln, 'اكتبي الحلقة هكذا: for i in range(4):');
+      if ((m = L.s.match(/^(\w+)\.(\w+)\((.*)\)$/))) {
+        if (!turtles.has(m[1])) throw err(L.ln, `لم تُنشأ سلحفاة باسم ${m[1]}. اكتبي أولًا: ${m[1]} = Turtle()`);
+        const a = parseArgs(m[3], vars, L.ln); out.push({ ln: L.ln, f: m[2], a: a.pos, kw: a.kw }); i++; continue;
+      }
+      if (/^\w+\.\w+$/.test(L.s)) throw err(L.ln, 'نسيتِ الأقواس () بعد اسم الأمر.');
+      throw err(L.ln, 'لم أفهم هذا السطر.');
+    }
+    return i;
+  }
+  function skip(i, ind) { while (i < lines.length && lines[i].ind >= ind) i++; return i; }
+  const end = block(0, 0, {}); if (end < lines.length) throw err(lines[end].ln, 'مسافة زائدة في بداية السطر.');
+  if (!turtles.size && lines.length) throw err(lines[0].ln, 'أنشئي السلحفاة أولًا: miniTurtle = Turtle()');
+  return out;
+}
+
+// ---------- turtle state & drawing ----------
+const S = 1000 / 500; // canvas px per turtle unit (500x500 world)
+let T, layers;
+function fresh() { T = { x: 0, y: 0, h: 0, down: true, pen: 'black', fill: 'black', w: 1, shape: 'classic', size: 1, vis: true, filling: null }; layers = []; }
+const X = x => 500 + x * S, Y = y => 500 - y * S;
+const ALIASES = { fd: 'forward', bk: 'backward', back: 'backward', rt: 'right', lt: 'left', pu: 'penup', up: 'penup', pd: 'pendown', down: 'pendown', width: 'pensize', setposition: 'goto', setpos: 'goto', ht: 'hideturtle', st: 'showturtle' };
+function num(a, ln, name) { if (typeof a !== 'number' || !isFinite(a)) throw err(ln, `الأمر ${name} يحتاج رقمًا داخل الأقواس.`); return a; }
+function moveTo(nx, ny) { if (T.down) layers.push({ t: 'l', x1: T.x, y1: T.y, x2: nx, y2: ny, c: T.pen, w: T.w }); if (T.filling) T.filling.pts.push([nx, ny]); T.x = nx; T.y = ny; }
+function exec(op) {
+  const f = ALIASES[op.f] || op.f, a = op.a || [], ln = op.ln, rad = T.h * Math.PI / 180;
+  switch (f) {
+    case 'reset': fresh(); break;
+    case 'forward': case 'backward': { const d = num(a[0], ln, f) * (f === 'backward' ? -1 : 1); moveTo(T.x + d * Math.cos(rad), T.y + d * Math.sin(rad)); break; }
+    case 'right': T.h -= num(a[0], ln, f); break;
+    case 'left': T.h += num(a[0], ln, f); break;
+    case 'setheading': case 'seth': T.h = num(a[0], ln, f); break;
+    case 'goto': { const p = Array.isArray(a[0]) ? a[0] : a; moveTo(num(p[0], ln, 'goto'), num(p[1], ln, 'goto')); break; }
+    case 'home': moveTo(0, 0); T.h = 0; break;
+    case 'penup': T.down = false; break;
+    case 'pendown': T.down = true; break;
+    case 'pensize': T.w = Math.max(1, num(a[0], ln, f)); break;
+    case 'color': if (a.length >= 2) { T.pen = cssColor(a[0], ln); T.fill = cssColor(a[1], ln); } else { T.pen = T.fill = cssColor(a[0], ln); } break;
+    case 'pencolor': T.pen = cssColor(a[0], ln); break;
+    case 'fillcolor': T.fill = cssColor(a[0], ln); break;
+    case 'begin_fill': T.filling = { pts: [[T.x, T.y]], c: T.fill, at: layers.length }; break;
+    case 'end_fill': if (T.filling) { layers.splice(T.filling.at, 0, { t: 'f', pts: T.filling.pts, c: T.filling.c }); T.filling = null; } break;
+    case 'circle': { const r = num(a[0], ln, f), ext = Math.abs(a[1] === undefined ? 360 : num(a[1], ln, f)); const n = Math.max(12, Math.ceil(ext / 6)), step = ext / n;
+      const turn = r >= 0 ? step : -step, len = 2 * Math.abs(r) * Math.sin(step * Math.PI / 360);
+      for (let k = 0; k < n; k++) { T.h += turn / 2; const rr = T.h * Math.PI / 180; moveTo(T.x + len * Math.cos(rr), T.y + len * Math.sin(rr)); T.h += turn / 2; }
+      break; }
+    case 'dot': layers.push({ t: 'd', x: T.x, y: T.y, r: (a[0] || Math.max(T.w + 4, T.w * 2)) / 2, c: a[1] ? cssColor(a[1], ln) : T.pen }); break;
+    case 'write': { const font = op.kw.font || ['Arial', 16, 'normal']; const fz = Array.isArray(font) ? (font[1] || 16) : 16; const st = Array.isArray(font) ? (font[2] || 'normal') : 'normal';
+      layers.push({ t: 'w', x: T.x, y: T.y, s: String(a[0] ?? ''), c: T.pen, fz, b: /bold/.test(st) }); break; }
+    case 'shape': if (!['arrow', 'turtle', 'circle', 'square', 'triangle', 'classic'].includes(a[0])) throw err(ln, 'الأشكال المتاحة: arrow, turtle, circle, square, triangle, classic'); T.shape = a[0]; break;
+    case 'shapesize': case 'turtlesize': T.size = num(a[0] ?? 1, ln, f); break;
+    case 'hideturtle': T.vis = false; break;
+    case 'showturtle': T.vis = true; break;
+    case 'speed': case 'clear': break;
+    default: throw err(ln, `الأمر ${op.f} غير معروف. تأكدي من كتابته بالأحرف الصحيحة.`);
+  }
+}
+function cssColor(c, ln) { if (typeof c !== 'string') throw err(ln, 'اكتبي اسم اللون بين علامتي تنصيص، مثل "red".'); const o = new Option().style; o.color = c; if (!o.color) throw err(ln, `اللون ${c} غير معروف.`); return c; }
+
+function draw() {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1000, 1000);
+  g.strokeStyle = '#E4ECF7'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, 500); g.lineTo(1000, 500); g.moveTo(500, 0); g.lineTo(500, 1000); g.stroke();
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  for (const L of layers) {
+    if (L.t === 'l') { g.strokeStyle = L.c; g.lineWidth = L.w * S; g.beginPath(); g.moveTo(X(L.x1), Y(L.y1)); g.lineTo(X(L.x2), Y(L.y2)); g.stroke(); }
+    else if (L.t === 'f') { g.fillStyle = L.c; g.beginPath(); L.pts.forEach(([x, y], i) => i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y))); g.closePath(); g.fill(); }
+    else if (L.t === 'd') { g.fillStyle = L.c; g.beginPath(); g.arc(X(L.x), Y(L.y), L.r * S, 0, 7); g.fill(); }
+    else if (L.t === 'w') { g.fillStyle = L.c; g.font = `${L.b ? 'bold ' : ''}${L.fz * S}px Tajawal, Arial`; g.textAlign = 'left'; g.direction = 'ltr'; g.fillText(L.s, X(L.x), Y(L.y)); }
+  }
+  if (T.vis) drawTurtle();
+}
+function drawTurtle() {
+  g.save(); g.translate(X(T.x), Y(T.y)); g.rotate(-T.h * Math.PI / 180); const k = S * T.size; g.scale(k, k);
+  g.fillStyle = T.fill; g.strokeStyle = T.pen; g.lineWidth = 1.2 / T.size;
+  g.beginPath();
+  const sh = T.shape;
+  if (sh === 'circle') g.arc(0, 0, 10, 0, 7);
+  else if (sh === 'square') g.rect(-10, -10, 20, 20);
+  else if (sh === 'triangle') { g.moveTo(10, 0); g.lineTo(-8, 10); g.lineTo(-8, -10); }
+  else if (sh === 'turtle') { g.ellipse(0, 0, 11, 8, 0, 0, 7); g.moveTo(17, 0); g.arc(14, 0, 4, 0, 7); for (const [x, y] of [[6, 8], [6, -8], [-7, 8], [-7, -8]]) { g.moveTo(x + 3, y); g.arc(x, y, 3, 0, 7); } }
+  else if (sh === 'arrow') { g.moveTo(10, 0); g.lineTo(-10, 10); g.lineTo(-10, -10); }
+  else { g.moveTo(9, 0); g.lineTo(-9, 7); g.lineTo(-5, 0); g.lineTo(-9, -7); }
+  g.closePath(); g.fill(); g.stroke(); g.restore();
+}
+
+let timer = null;
+function run() {
+  clearTimeout(timer); fresh(); msg.className = ''; msg.textContent = '';
+  let ops;
+  try { ops = compile(code.value); } catch (e) { draw(); return fail(e); }
+  // break moves into small steps for animation
+  const spd = +$('spd').value; let i = 0;
+  const per = spd >= 10 ? 1e9 : Math.ceil(spd / 3);
+  const tick = () => {
+    try { for (let n = 0; n < per && i < ops.length; n++) exec(ops[i++]); } catch (e) { draw(); return fail(e); }
+    draw();
+    if (i < ops.length) timer = setTimeout(tick, 1000 / (spd * 4)); else { msg.className = 'ok'; msg.textContent = '✔ انتهى الرسم!'; }
+  };
+  tick();
+}
+function fail(e) { msg.className = 'err'; msg.textContent = e.ln ? `⚠ السطر ${e.ln}: ${e.message}` : '⚠ ' + e.message; }
+$('run').addEventListener('click', run);
+$('clr').addEventListener('click', () => { clearTimeout(timer); fresh(); draw(); msg.textContent = ''; });
+fresh(); draw(); run();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('sw.js', { scope: './' }).then(() => navigator.serviceWorker.ready).then(() => {
+    $('off').textContent = '✔ المختبر محفوظ في جهازك ويعمل بدون إنترنت.';
+  }).catch(() => {});
+}
+}
+</script>
+</body>
+</html>
