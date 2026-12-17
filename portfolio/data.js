@@ -588,7 +588,12 @@ window.PORTFOLIO = {
           uses: ["٧ طالبات من ثاني متوسط، و١٠ من ثالث متوسط.", "نواحي الضعف: المشاركة والمهمات الأدائية.", "المعالجة: مشروع الوحدة + اختبار قصير على كلاسيرا.", "النتيجة: جميعهن ٤٠ من ٤٠ بعد المعالجة، وأُعيد الاختبار للغائبات."],
           note: "استمارات خطة معالجة الضعيفات (٣ استمارات).",
           file: "remedial/period1/remedial-plan.pdf?v=2", fileLabel: "فتح استمارات المعالجة (PDF)",
-          photos: ["remedial/period1/form1.jpg?v=3","remedial/period1/form2.jpg?v=3","remedial/period1/form3.jpg?v=3"] }
+          photos: ["remedial/period1/form1.jpg?v=3","remedial/period1/form2.jpg?v=3","remedial/period1/form3.jpg?v=3"] },
+        { name: "قياس أثر الخطة العلاجية", kind: "مقارنة الدرجات قبل المعالجة وبعدها", where: "١٧ طالبة – ثاني وثالث متوسط",
+          about: "قست أثر الخطة بمقارنة درجات الطالبات قبل المعالجة وبعدها.",
+          uses: ["متوسط الدرجات: من ٣٥٫١ إلى ٤٠ من ٤٠.", "نسبة المتقنات: من ٧٠٫٦٪ إلى ١٠٠٪.", "أكبر تحسن لدى الطالبات الأقل درجة قبل المعالجة."], usesTitle: "النتائج",
+          file: "impact/impact.pdf", fileLabel: "فتح قياس الأثر (PDF)",
+          photos: ["impact/p-1.jpg"] }
       ],
       captions: {}, links: []
     },
@@ -629,7 +634,12 @@ window.PORTFOLIO = {
           uses: ["الطالبات: سحاب الرشيدي، دانه البلوي، شهد العمراوي، سلمى عمران، ورود العمري، وتين البلوي، ديالا آل مشعل.", "الأنشطة: مشروع مصغّر، عرض تقديمي أو إنفوجرافيك، خريطة ذهنية، مقاطع إثرائية على كلاسيرا، ونشر الأعمال على Padlet.", "التحفيز: التعزيز اللفظي، مهام متقدمة، شهادات «النجمة الرقمية»، وعرض الأعمال المتميزة.", "التقويم: ملاحظات المعلمة وملف إنجاز الطالبة الرقمي على Padlet."],
           usesTitle: "محتوى الخطة",
           file: "enrichment/plan/enrichment-plan.pdf?v=3", fileLabel: "فتح الخطة الإثرائية (PDF)",
-          photos: ["enrichment/plan/plan.jpg?v=3","tech/student-photography/slide01.jpg","class-activities/ecommerce-infographic.jpg","class-activities/ecommerce-mindmap.jpg"] }
+          photos: ["enrichment/plan/plan.jpg?v=3","tech/student-photography/slide01.jpg","class-activities/ecommerce-infographic.jpg","class-activities/ecommerce-mindmap.jpg"] },
+        { name: "قياس أثر الخطة الإثرائية", kind: "مؤشرات أداء وأدوات قياس", where: "٧ طالبات متفوقات",
+          about: "قست أثر الخطة بخمسة مؤشرات، لكل مؤشر أداة قياس ونتيجة ومستوى.",
+          uses: ["إنتاج أعمال رقمية إبداعية.", "التعلم الذاتي عبر كلاسيرا.", "الدافعية والمشاركة الصفية.", "مهارات التفكير وحل المشكلات.", "الحفاظ على التفوق الدراسي."], usesTitle: "المؤشرات",
+          file: "impact/impact.pdf", fileLabel: "فتح قياس الأثر (PDF)",
+          photos: ["impact/p-2.jpg"] }
       ],
       captions: {}, links: []
     },
